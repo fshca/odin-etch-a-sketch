@@ -1,3 +1,18 @@
+.div-btn-squares {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.btn-squares {
+  padding: 5px;
+  margin: 5px;
+}
+
+.label-squares {
+  padding: 5px;
+}
+
 .div-row {
   display: flex;
 }
