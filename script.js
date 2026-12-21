@@ -20,9 +20,23 @@ function btnSquaresEventClick(event) {
 }
 
 function divSquareEventMouseenter(event) {
-    let divSquare = event.target;
+    const OPACITY_RATE = 0.2;
 
-    divSquare.style.backgroundColor = randomColorString();
+    let divSquare = event.target;
+    let opacity = Number.parseFloat(divSquare.style.opacity);
+
+    // Set a random color to the square, if didn't had one
+    if(!divSquare.getAttribute("style")) {
+        divSquare.setAttribute(
+            "style", 
+            "background-color: " + randomColorString() + ";" + 
+            "opacity: " + OPACITY_RATE + ";",
+        );
+    }
+    // Increase opacity of the square, in a 20% until 100%
+    else if(opacity < 1){
+        divSquare.style.opacity = opacity + OPACITY_RATE;
+    }
 }
 
 function cleanDivGrid() {
@@ -60,9 +74,8 @@ function randomColorString() {
     let red = randomInt(255);
     let green = randomInt(255);
     let blue = randomInt(255);
-    let alpha = Math.random(); // 0 <= random < 1
 
-    return "rgb(" + red + " " + green + " " + blue + " / " + alpha + ")";
+    return "rgb(" + red + " " + green + " " + blue + ")";
 }
 
 function randomInt(max) {
