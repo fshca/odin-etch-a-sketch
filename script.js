@@ -34,19 +34,25 @@ function cleanDivGrid() {
 }
 
 function createGrid(squares_per_side) {
+    // Grid rows
     for(let i=0; i<squares_per_side; i++) {
+        // Create the row
         divRow = document.createElement("div");
-        divRow.classList.add("div-row");
+        divRow.classList.add("div-row"); // Add style to the row
 
+        // Squares in each row
         for(let j=0; j<squares_per_side; j++) {
+            // Create the square
             divSquare = document.createElement("div");
-            divSquare.classList.add("div-square");
+            divSquare.classList.add("div-square"); // Add style to the square
+
+            // Change square color when the mouse enter on it
             divSquare.addEventListener("mouseenter", divSquareEventMouseenter);
 
-            divRow.appendChild(divSquare);
+            divRow.appendChild(divSquare); // Add the square to the row
         }
         
-        divGrid.appendChild(divRow);
+        divGrid.appendChild(divRow); // Add the row to the grid
     }
 }
 
