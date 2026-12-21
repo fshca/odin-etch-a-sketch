@@ -2,8 +2,7 @@ btnSquares = document.querySelector(".btn-squares");
 labelSquares = document.querySelector(".label-squares");
 divGrid = document.querySelector(".div-grid");
 
-function btnSquaresEventListener(event) {
-
+function btnSquaresEventClick(event) {
     let squares_per_side = 
         prompt("Number of squares per side (max 100):");
 
@@ -15,14 +14,15 @@ function btnSquaresEventListener(event) {
     }
 
     labelSquares.textContent = squares_per_side;
+
     cleanDivGrid();
     createGrid(squares_per_side);
 }
 
-function divSquareEventListener(event) {
+function divSquareEventMouseenter(event) {
     let divSquare = event.target;
 
-    divSquare.style.backgroundColor = "black";
+    divSquare.style.backgroundColor = randomColorString();
 }
 
 function cleanDivGrid() {
@@ -34,7 +34,6 @@ function cleanDivGrid() {
 }
 
 function createGrid(squares_per_side) {
-
     for(let i=0; i<squares_per_side; i++) {
         divRow = document.createElement("div");
         divRow.classList.add("div-row");
@@ -42,7 +41,8 @@ function createGrid(squares_per_side) {
         for(let j=0; j<squares_per_side; j++) {
             divSquare = document.createElement("div");
             divSquare.classList.add("div-square");
-            divSquare.addEventListener("mouseenter", divSquareEventListener);
+            divSquare.addEventListener("mouseenter", divSquareEventMouseenter);
+
             divRow.appendChild(divSquare);
         }
         
@@ -50,11 +50,25 @@ function createGrid(squares_per_side) {
     }
 }
 
-btnSquares.addEventListener("click", btnSquaresEventListener);
+function randomColorString() {
+    let red = randomInt(255);
+    let green = randomInt(255);
+    let blue = randomInt(255);
+    let alpha = Math.random(); // 0 <= random < 1
+
+    return "rgb(" + red + " " + green + " " + blue + " / " + alpha + ")";
+}
+
+function randomInt(max) {
+    return Math.floor(Math.random() * max);
+}
+
+btnSquares.addEventListener("click", btnSquaresEventClick);
 
 // INITIAL SETUP
 
 const NUM_SQUARES = 16;
 
 createGrid(NUM_SQUARES);
+
 labelSquares.textContent = NUM_SQUARES;
